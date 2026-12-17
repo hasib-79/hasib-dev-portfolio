@@ -1,9 +1,11 @@
+
 import { AlertCircle, CheckCircle, Mail, MapPin, Phone, Send } from "lucide-react";
 import Button from '../components/Button'
 import { useState } from "react";
 import emailjs from '@emailjs/browser'
 
 const Contact = () => {
+  // Store contact details in one array to render each contact method consistently.
   const contactInfo = [
     {
       icon: Mail,
@@ -25,12 +27,16 @@ const Contact = () => {
     },
   ];
 
+  // Keep form field values together so they can be updated and reset as a single object.
   const [formData, setformData] = useState({
     name: "",
     email: "",
     message: ""
   })
+
   const [isLoading, setisLoading] = useState(false);
+
+  // Track the submission result to display the appropriate success or error feedback.
   const [submitStatus, setsubmitStatus] = useState({
     type: null, // 'success' or 'error'
     message: ""
@@ -40,19 +46,23 @@ const Contact = () => {
     e.preventDefault();
 
     setisLoading(true);
+    // Clear any previous submission feedback before processing a new request.
     setsubmitStatus({ type: null, message: "" });
     try {
+      // Read EmailJS credentials from environment variables rather than hardcoding them.
       const servieId = import.meta.env.VITE_EMAIJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAIJS_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAIJS_PUBLIC_KEY;
 
+      // Prevent submission when the required EmailJS configuration is unavailable.
       if (!servieId || !templateId || !publicKey) {
         throw new Error(
           "EmailJS configuration is missing. Please check your environment variables."
         )
       }
 
-      emailjs.send(
+      // Pass the submitted form data to the configured EmailJS template.
+      await emailjs.send(
         servieId,
         templateId,
         {
@@ -66,6 +76,8 @@ const Contact = () => {
         type: "success",
         message: "Message sent successfully! I'll get back to you soon."
       })
+
+      // Clear the form after a successful submission.
       setformData({ name: "", email: "", message: "" });
 
     } catch (err) {
@@ -75,6 +87,7 @@ const Contact = () => {
         message: error.text || "Failed to send message. Please try again later.",
       })
     } finally {
+      // Reset the loading state after the submission handler finishes.
       setisLoading(false);
     }
   }
@@ -196,7 +209,7 @@ const Contact = () => {
             </form>
           </div>
 
-          {/* Contact Info */}
+          {/* Contact details are rendered from the contactInfo array. */}
           <div className="space-y-6 animate-fade-in animation-delay-400">
             <div className="glass rounded-3xl p-8">
               <h3 className="text-xl font-semibold mb-6">
@@ -223,7 +236,7 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Availability Card */}
+            {/* Displays the current availability status and opportunity preferences. */}
             <div className="glass rounded-3xl p-8 border border-primary/30">
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />

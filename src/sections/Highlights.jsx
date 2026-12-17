@@ -1,3 +1,4 @@
+
 import {
   ChevronLeft,
   ChevronRight,
@@ -5,56 +6,66 @@ import {
   Music2,
   FilePenLine,
   Blocks,
+  Users,
+  Bot,
+  ShieldCheck,
 } from "lucide-react"
 import { useState } from "react";
 
 const Highlights = () => {
+  // Track which highlight is currently displayed in the carousel.
   const [activeIdx, setactiveIdx] = useState(0);
 
+  // Move to the next highlight, returning to the first item after the last one.
   const next = () => {
-    setactiveIdx((prev) => (prev + 1) % problems.length);
+    setactiveIdx((prev) => (prev + 1) % highlights.length);
   }
 
+  // Move to the previous highlight, wrapping around to the last item when necessary.
   const previous = () => {
-    setactiveIdx((prev) => (prev - 1 + problems.length) % problems.length);
+    setactiveIdx((prev) => (prev - 1 + highlights.length) % highlights.length);
   }
 
-  const problems = [
+  // Keep highlight content together so the same card layout can display each item.
+  const highlights = [
     {
       number: "01",
-      icon: MessageSquareText,
-      category: "Communication",
-      title: "Important messages shouldn't get buried in busy group chats.",
+      icon: Blocks,
+      headline: "Purpose-Driven Development",
+      title: "Good software isn't just about what it can do, but how well it serves the people using it.",
       description:
-        "Group conversations can move quickly, making it difficult to find messages from people who actually matter. I explored this problem by building Smart Chat with important-user filtering and real-time messaging.",
-      project: "Smart Chat",
+        "I approach development by considering the purpose behind each feature, how people will interact with it, and whether it makes their experience simpler or more useful.",
+      focus: "User-Centered Thinking",
     },
+
     {
       number: "02",
-      icon: Music2,
-      category: "Content & Media",
-      title: "A growing music library should be easy to explore and manage.",
+      icon: Users,
+      headline: "Collaborative Development",
+      title: "Strong teamwork comes from clear communication, shared responsibilities, and respect for different perspectives.",
       description:
-        "As music collections grow, browsing albums, finding tracks, and keeping content organized becomes increasingly important. PlayIt explores this through a full-stack music streaming experience.",
-      project: "PlayIt",
+        "I value open communication, exchanging ideas, and giving and receiving constructive feedback throughout development. Sharing responsibilities and working together helps keep everyone aligned and move projects toward a common goal.",
+      focus: "Teamwork & Communication",
     },
+
     {
       number: "03",
-      icon: FilePenLine,
-      category: "Content Management",
-      title: "Publishing content shouldn't require wrestling with a complicated interface.",
+      icon: Bot,
+      headline: "AI-Assisted Development",
+      title: "AI tools accelerate development and improve productivity.",
       description:
-        "Creating and maintaining content involves more than displaying text. MyBlog explores a straightforward workflow for creating, editing, updating, and managing posts from a single application.",
-      project: "MyBlog",
+        "I use AI-assisted tools to support my development workflow, assist with implementation, and streamline repetitive tasks. I evaluate their suggestions, verify the results, and apply my own understanding to maintain control over the code I write.",
+      focus: "Smarter Development Workflow",
     },
+
     {
       number: "04",
-      icon: Blocks,
-      category: "Full-Stack Products",
-      title: "An idea is only useful when it can become something people can actually use.",
+      icon: ShieldCheck,
+      headline: "Security-Conscious Development",
+      title: "Security should be considered throughout development, not added as an afterthought.",
       description:
-        "I enjoy taking an idea beyond a frontend concept and connecting the interface, backend, database, authentication, and application logic into a working product.",
-      project: "My Approach",
+        "I pay attention to security when handling user data, managing authentication, and building application features. I follow practices such as validating inputs, protecting sensitive information, and enforcing access controls to help keep applications and user data secure.",
+      focus: "Secure Development Practices",
     },
   ];
 
@@ -79,29 +90,29 @@ const Highlights = () => {
           text-sm font-medium tracking-wider 
           uppercase animate-fade-in"
           >
-            PROBLEMS WORTH SOLVING
+            MORE THAN JUST CODE
           </span>
           <h2
             className="text-4xl md:text-5xl 
           font-bold mt-4 mb-6 animate-fade-in 
           animation-delay-100 text-secondary-foreground leading-12 md:leading-16"
           >
-            Turning everyday problems{" "}
+            Thinking beyond the interface{" "}
             <span
               className="font-serif italic 
             font-normal text-white"
             >
-              into useful software.
+              to build something meaningful.
             </span>
           </h2>
         </div>
 
-        {/* Testimonial Carousel */}
+        {/* Highlights Carousel */}
         <div className="max-w-4xl mx-auto">
           <div className="relative">
-            {/* Problem Card */}
+            {/* Render the currently selected highlight using a shared card layout. */}
             <div
-              key={problems[activeIdx].number}
+              key={highlights[activeIdx].number}
               className="glass rounded-3xl p-8 md:p-12 glow-border animate-fade-in animation-delay-200"
             >
               {/* Top Row */}
@@ -109,45 +120,45 @@ const Highlights = () => {
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
                     {(() => {
-                      const Icon = problems[activeIdx].icon;
+                      const Icon = highlights[activeIdx].icon;
                       return <Icon className="w-6 h-6 text-primary" />;
                     })()}
                   </div>
 
                   <div>
                     <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium">
-                      {problems[activeIdx].category}
+                      {highlights[activeIdx].headline}
                     </p>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Problem worth solving
+                      More Than Just Code
                     </p>
                   </div>
                 </div>
 
                 <span className="text-4xl md:text-5xl font-bold text-primary/10 leading-none">
-                  {problems[activeIdx].number}
+                  {highlights[activeIdx].number}
                 </span>
               </div>
 
               {/* Problem */}
               <div className="max-w-3xl">
                 <h3 className="text-2xl md:text-4xl font-bold leading-tight mb-6">
-                  {problems[activeIdx].title}
+                  {highlights[activeIdx].title}
                 </h3>
 
                 <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-                  {problems[activeIdx].description}
+                  {highlights[activeIdx].description}
                 </p>
               </div>
 
               {/* Project */}
               <div className="mt-10 pt-6 border-t border-border/60 flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Explored through
+                  Key Idea
                 </span>
 
                 <span className="px-4 py-2 rounded-full bg-surface border border-border/60 text-sm font-medium text-primary">
-                  {problems[activeIdx].project}
+                  {highlights[activeIdx].focus}
                 </span>
               </div>
             </div>
@@ -164,7 +175,8 @@ const Highlights = () => {
             </button>
 
             <div className="flex items-center gap-2">
-              {problems.map((_, idx) => (
+              {/* Each indicator selects the corresponding highlight directly. */}
+              {highlights.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setactiveIdx(idx)}

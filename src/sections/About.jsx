@@ -1,29 +1,34 @@
-import { Code2, Lightbulb, Rocket, Users } from "lucide-react"
+
+import { Compass } from "iconoir-react"
+import { Code2, Gauge, Users } from "lucide-react"
 
 const About = () => {
+  // Keep the About section's key development qualities in one data structure
+  // so each highlight card can be rendered consistently.
   const highlights = [
     {
       icon: Code2,
       title: "Clean Code",
       description:
-        "Writing maintainable, scalable code that stands the test of time.",
+        "Writing clear, well-structured code with readability, reusability, and long-term maintainability in mind.",
+
     },
     {
-      icon: Rocket,
-      title: "Performance",
+      icon: Compass,
+      title: "Adaptability",
       description:
-        "Optimizing for speed and delivering lightning-fast user experiences.",
+        "Learning new technologies, embracing change, and adapting to evolving requirements.",
     },
     {
       icon: Users,
-      title: "Collaboration",
-      description: "Working closely with teams to bring ideas to life.",
+      title: "Teamwork",
+      description: "Sharing responsibilities, exchanging ideas, and contributing to team success.",
     },
     {
-      icon: Lightbulb,
-      title: "Innovation",
+      icon: Gauge,
+      title: "Efficiency",
       description:
-        "Staying ahead with the latest technologies and best practices.",
+        "Streamlining development workflows to save time without compromising quality.",
     },
   ]
 
@@ -31,7 +36,7 @@ const About = () => {
     <section id="about" className="py-32 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column */}
+          {/* Left column: Introduces the developer through a heading, background, and development approach. */}
           <div className="space-y-8">
             <div className="animate-fade-in">
               <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
@@ -40,42 +45,32 @@ const About = () => {
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
-              Building ideas into
+              Engineering purposeful software
               <span className="font-serif italic font-normal text-white">
                 {" "}
-                real-world web experiences.</span>
+                to solve problems that truly matter.</span>
             </h2>
 
             <div className="space-y-4 text-muted-foreground animate-fade-in animate-daly-200">
               <p>
-                I'm a passionate full-stack web developer who enjoys turning ideas into
-                functional, user-friendly web applications. I started my journey by
-                learning how the web works and gradually grew into building complete
-                applications from frontend to backend.
+                I'm a full-stack developer who believes a software should do more than simply work — it should make things easier, create better experiences, and serve a clear purpose. I enjoy bringing together thoughtful design and solid engineering to build software that people can genuinely find useful. I'm always looking for ways to improve not just what I build, but how I build it.
               </p>
               <p>
-                I work primarily with React, Node.js, Express, and MongoDB, with a strong
-                focus on creating clean interfaces, reliable functionality, and
-                responsive user experiences. I enjoy taking a problem, breaking it down,
-                and turning it into something people can actually use.
+                I focus on building thoughtful web experiences, with a strong emphasis on clean interfaces, reliable functionality, and responsive user experiences. I enjoy taking a problem, breaking it down, and turning it into something people can actually use.
               </p>
               <p>
-                I'm constantly learning, experimenting with new technologies, and
-                improving through hands-on projects. I'm now looking forward to bringing
-                my skills into a professional environment where I can contribute,
-                collaborate, and continue growing as a developer.
+                I leverage AI-assisted development to streamline workflows, improve productivity, and work more efficiently. I bring a collaborative mindset to team environments, with an emphasis on clear communication and working toward shared goals. I'm comfortable adapting to new technologies, tools, and frameworks as project requirements evolve.
               </p>
             </div>
 
             <div className="glass rounded-4xl p-6 glow-border animate-fade-in animation-delay-300">
               <p className="text-lg font-medium italic text-foreground">
-                "I believe the best way to grow as a developer is to keep building,
-                keep learning, and turn every challenge into an opportunity to improve."
+                "I approach development with a willingness to learn, adapt to changing requirements, and continuously expand my technical knowledge."
               </p>
             </div>
           </div>
 
-          {/* Right Column */}
+          {/* Right column: Displays development qualities as reusable highlight cards. */}
           <div className="grid sm:grid-cols-2 gap-6">
             {highlights.map((item, idx) => (
               <div

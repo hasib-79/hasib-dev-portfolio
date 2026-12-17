@@ -1,35 +1,28 @@
+
 import { Github } from "iconoir-react"
 import { ArrowUpRight } from "lucide-react"
 import AnimatedBorderButton from '../components/AnimatedBorderButton'
 
 const Projects = () => {
+  // Store project details in one place so each project can use the same card layout.
   const projects = [
     {
-      title: "Smart Chat",
+      title: "CareerStation",
       description:
-        "A real-time group chat application designed to help users find and summarize important conversations in busy group chats.",
+        "A personal career management workspace that helps users organize job applications, create tailored CVs, monitor application progress, and manage their professional information in one place.",
       image: "/projects/project1.png",
-      tags: ["React", "Node.js", "MongoDB", "Socket.IO"],
-      link: "https://smart-chat-app-frontend.vercel.app/",
-      github: "https://github.com/hasib-79/smart-chat-app",
+      tags: ["Next.js", "TypeScript", "MongoDB", "Better Auth", "Gemini AI"],
+      link: "https://careerstation.vercel.app/",
+      github: "https://github.com/hasib-79/careerstation",
     },
     {
-      title: "PlayIt",
+      title: "ConvoLens",
       description:
-        "A full-stack music streaming application inspired by modern music platforms, with album browsing, audio playback, and dynamic music management.",
+        "A real-time group messaging application that highlights messages from important members and uses AI to summarize lengthy conversations, helping users find key information faster.",
       image: "/projects/project2.png",
-      tags: ["React", "Node.js", "MongoDB", "Cloudinary"],
-      link: "https://playit-frontend.vercel.app/",
-      github: "https://github.com/hasib-79/playit-music-player",
-    },
-    {
-      title: "MyBlog",
-      description:
-        "A full-stack blogging platform where users can create, edit, update, and manage blog posts through a responsive and intuitive interface.",
-      image: "/projects/project3.png",
-      tags: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-      link: "https://mern-blog-app-fronend.vercel.app/",
-      github: "https://github.com/hasib-79/mern-blog-app",
+      tags: ["MongoDB", "Express.js", "React", "Node.js", "Socket.io", "Gemini AI"],
+      link: "https://convolens-xi.vercel.app/",
+      github: "https://github.com/hasib-79/convolens",
     },
   ]
 
@@ -56,6 +49,7 @@ const Projects = () => {
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 gap-8">
+          {/* Render every project with the same structure, using its own content and links. */}
           {projects.map((project, idx) => (
             <div
               key={idx}
@@ -92,6 +86,8 @@ const Projects = () => {
                   <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
                 </div>
                 <p className="text-muted-foreground text-sm">{project.description}</p>
+
+                {/* Display the technologies associated with the current project. */}
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag, tagIdx) => (
                     <span

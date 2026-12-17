@@ -1,16 +1,19 @@
-import { Code2, Lightbulb, Rocket, Zap } from "lucide-react"
 
-const Expertise = () => {
+import { Brain } from "iconoir-react"
+import { Code2, Rocket, Zap } from "lucide-react"
+
+const Skills = () => {
+  // Define the development strengths displayed along the timeline.
   const strengths = [
     {
       icon: Code2,
       title: "Full-Stack Development",
       description:
-        "Building complete web applications from responsive React interfaces to Node.js and Express APIs backed by MongoDB.",
+        "Building complete web applications by connecting well-designed interfaces, reliable backend functionality, and well-structured databases.",
       animatePing: true
     },
     {
-      icon: Lightbulb,
+      icon: Brain,
       title: "Problem Solving",
       description:
         "Breaking down real-world problems into practical solutions and turning ideas into functional applications.",
@@ -33,7 +36,7 @@ const Expertise = () => {
   ]
 
   return (
-    <section id="expertise" className="py-32 relative overflow-hidden">
+    <section id="skills" className="py-32 relative overflow-hidden">
       <div
         className="top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
       />
@@ -42,7 +45,7 @@ const Expertise = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            What I Bring
+            What I Bring To Development
           </span>
           <h2 className="mt-6 text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
             Turning ideas into
@@ -64,7 +67,7 @@ const Expertise = () => {
         <div className="relative">
           <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
 
-          {/* Experience Items */}
+          {/* Each strength is rendered as a timeline entry, alternating sides on larger screens. */}
           <div className="space-y-12">
             {strengths.map((item, idx) => (
               <div
@@ -74,6 +77,7 @@ const Expertise = () => {
               >
                 {/* Timeline Dot */}
                 <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
+                  {/* Highlight the first timeline entry with a pulsing indicator. */}
                   {item.animatePing && (
                     <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
                   )}
@@ -113,4 +117,4 @@ const Expertise = () => {
   )
 }
 
-export default Expertise
+export default Skills

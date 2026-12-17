@@ -1,19 +1,23 @@
+
 import { Github, Linkedin, Twitter } from 'iconoir-react'
 
+// Centralize social profile details for consistent rendering across the footer.
 const socialLinks = [
     { icon: Github, href: "https://github.com/hasib-79?tab=repositories", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/hasibur-rahman-870a54435/", label: "LinkedIn" },
     { icon: Twitter, href: "https://x.com/Hasib788", label: "Twitter" },
 ];
 
+// Define the internal navigation links displayed in the footer.
 const footerLinks = [
     { href: "#about", label: "About" },
     { href: "#projects", label: "Projects" },
-    { href: "#expertise", label: "Expertise" },
+    { href: "#skills", label: "Skills" },
     { href: "#contact", label: "Contact" },
 ];
 
 const Footer = () => {
+    // Keep the copyright year up to date automatically.
     const currentYear = new Date().getFullYear();
 
     return (
@@ -30,7 +34,7 @@ const Footer = () => {
                         </p>
                     </div>
 
-                    {/* Links */}
+                    {/* Render internal navigation links from the shared link list. */}
                     <nav className="flex flex-wrap justify-center gap-6">
                         {footerLinks.map((link, idx) => (
                             <a
@@ -43,7 +47,7 @@ const Footer = () => {
                         ))}
                     </nav>
 
-                    {/* Social Links */}
+                    {/* Render social profiles with their corresponding icons and accessible labels. */}
                     <div className="flex items-center gap-4">
                         {socialLinks.map((social, idx) => (
                             <a

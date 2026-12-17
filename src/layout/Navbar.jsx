@@ -1,11 +1,13 @@
+
 import { Menu, X } from "lucide-react"
 import Button from "../components/Button"
 import { useEffect, useState } from "react";
 
+// Keep navigation destinations and labels consistent across desktop and mobile menus.
 const navLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "#expertise", label: "Expertise" },
+  { href: "#skills", label: "Skills" },
   { href: "#highlights", label: "Highlights" }
 ]
 
@@ -14,12 +16,14 @@ const Navbar = () => {
   const [isScrolled, setisScrolled] = useState(false);
 
   useEffect(() => {
+    // Update the header's appearance when the page is scrolled beyond the threshold.
     const handleScroll = () => {
       setisScrolled(window.scrollY > 50);
     }
 
     window.addEventListener("scroll", handleScroll);
 
+    // Remove the listener when the component unmounts to prevent unnecessary event handling.
     return () => window.removeEventListener("scroll", handleScroll);
   }, [])
 
@@ -57,6 +61,7 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="md:hidden glass-strong animate-fade-in">
           <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
+            {/* Reuse the same navigation links and close the menu after a selection. */}
             {navLinks.map((link, idx) => (
               <a
                 key={idx}

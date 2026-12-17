@@ -1,10 +1,12 @@
 import { Download } from "lucide-react"
 
+// Render an animated-border link when an href is provided,
+// otherwise render a button with the same visual treatment.
 const AnimatedBorderButton = ({ href, children }) => {
   if (href) {
     return (
       <a href={href} target="_blank" className='relative inline-flex bg-transparent border border-border text-foreground hover:border-primary/50 transition-all duration-1000 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed group px-8 py-4 text-lg font-medium rounded-full overflow-visible animated-border'>
-        {/* Animated SVG Border */}
+        {/* SVG path provides the animated outline independently of the button content. */}
         <svg
           className="absolute left-0 top-0 w-full h-full pointer-events-none"
           viewBox="0 0 200 60"
@@ -23,6 +25,7 @@ const AnimatedBorderButton = ({ href, children }) => {
             className="animated-border-path"
           />
         </svg>
+        {/* Keeps the button label above the decorative SVG border. */}
         <span className="relative z-10 flex items-center justify-center gap-2">
           {children}
         </span>
@@ -32,7 +35,7 @@ const AnimatedBorderButton = ({ href, children }) => {
 
   return (
     <button className='relative bg-transparent border border-border text-foreground hover:border-primary/50 transition-all duration-1000 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed group px-8 py-4 text-lg font-medium rounded-full overflow-visible animated-border'>
-      {/* Animated SVG Border */}
+      {/* Reuses the same animated outline for the button variant. */}
       <svg
         className="absolute left-0 top-0 w-full h-full pointer-events-none"
         viewBox="0 0 200 60"
